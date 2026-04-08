@@ -2,8 +2,10 @@
 
 int multiplication_int(polynom *head, void *multiplier);
 int fold_polynoms_int(polynom *head1, polynom *head2, polynom **head_result);
+int calculate_value_int(polynom *head, void *value, void *result);
 
-Typeinfo typeinfo_int = {len_poly, multiplication_int, fold_polynoms_int};
+Typeinfo typeinfo_int = {len_poly, multiplication_int, fold_polynoms_int,
+						 calculate_value_int};
 
 int multiplication_int(polynom *head, void *multiplier)
 {
@@ -38,8 +40,6 @@ int fold_polynoms_int(polynom *head1, polynom *head2, polynom **head_result)
 		max_len = len1;
 		difference_len = len1 - len2;
 	}
-	printf("\n\n %d %d \n", len1, len2);
-	printf(" %d %d \n", max_len, difference_len);
 	for (int i = 0; i < difference_len; i++) {
 		curr1 = max_poly;
 		for (int j = 1; j < max_len - i; j++)
@@ -68,7 +68,6 @@ int fold_polynoms_int(polynom *head1, polynom *head2, polynom **head_result)
 			curr1 = curr1->next;
 			curr2 = curr2->next;
 		}
-		// printf("\n%d %d\n\n", *(int *)curr1->coef, *(int *)curr2->coef);
 		polynom *new_node;
 
 		if (new_node = malloc(sizeof(polynom))) {
@@ -87,5 +86,22 @@ int fold_polynoms_int(polynom *head1, polynom *head2, polynom **head_result)
 			return 1;
 		}
 	}
+	return 0;
+}
+int calculate_value_int(polynom *head, void *value, void *result)
+{
+	if (!head || !value || !result)
+		return 1;
+
+	polynom *curr = head;
+	int result_curr = 0;
+	int value_copy = 1;
+
+	while (curr) {
+		result_curr += (*(int *)curr->coef) * value_copy;
+		value_copy *= *(int *)value;
+		curr = curr->next;
+	}
+	*(int *)result = result_curr;
 	return 0;
 }

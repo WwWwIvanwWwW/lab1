@@ -62,7 +62,47 @@ int main()
 		case 4:
 			continue;
 		case 5:
+			if (!head1) {
+				puts("Сначала введите многочлен.");
+				continue;
+			}
+			int error;
+
+			if (num_type == POLY_INT) {
+				int result, value;
+				while (1) {
+					printf("Введите x. x=");
+					if (scanf("%d", &value)) {
+						break;
+					}
+					puts("Ошибка. Введите целое число.");
+					while (getchar() != '\n')
+						;
+				}
+				error = head1->type->calculate_value(head1, &value, &result);
+				if (!error)
+					printf("Результат: %d\n", result);
+
+			} else {
+				float result, value;
+				while (1) {
+					printf("Введите x. x=");
+					if (scanf("%f", &value)) {
+						break;
+					}
+					puts("Ошибка. Введите вещественное число.");
+					while (getchar() != '\n')
+						;
+				}
+				error = head1->type->calculate_value(head1, &value, &result);
+				if (!error)
+					printf("Результат: %.3f\n", result);
+			}
+
+			if (error)
+				puts("Ошибка вычисления.");
 			continue;
+
 		case 6:
 			continue;
 		case 9:

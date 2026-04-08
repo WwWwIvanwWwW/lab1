@@ -9,12 +9,13 @@ typedef struct polynomial polynom;
 typedef struct Typeinfo Typeinfo;
 
 int len_poly(void *head);
-// int multiplication(polynom *head, void *multiplier);
-// int fold_polynoms(polynom *head1, polynom *head2, polynom *head_result);
+int free_poly(polynom *head);
+
 struct Typeinfo {
 	int (*len_poly)(void *head);
 	int (*multiplication)(polynom *head, void *multiplier);
 	int (*fold_polynoms)(polynom *head1, polynom *head2, polynom **head_result);
+	int (*calculate_value)(polynom *head, void *value, void *sum);
 };
 
 struct polynomial {
@@ -22,6 +23,6 @@ struct polynomial {
 	polynom *next;
 	Typeinfo *type;
 };
-int free_poly(polynom *head);
+
 extern Typeinfo typeinfo_int;
 extern Typeinfo typeinfo_float;

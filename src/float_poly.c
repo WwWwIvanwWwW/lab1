@@ -2,8 +2,10 @@
 
 int multiplication_float(polynom *head, void *multiplier);
 int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result);
+int calculate_value_float(polynom *head, void *value, void *result);
 
-Typeinfo typeinfo_float = {len_poly, multiplication_float, fold_polynoms_float};
+Typeinfo typeinfo_float = {len_poly, multiplication_float, fold_polynoms_float,
+						   calculate_value_float};
 
 int multiplication_float(polynom *head, void *multiplier)
 {
@@ -84,5 +86,23 @@ int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result)
 			return 1;
 		}
 	}
+	return 0;
+}
+
+int calculate_value_float(polynom *head, void *value, void *result)
+{
+	if (!head || !value || !result)
+		return 1;
+
+	polynom *curr = head;
+	float result_curr = 0;
+	float value_copy = 1.0;
+
+	while (curr) {
+		result_curr += (*(float *)curr->coef) * value_copy;
+		value_copy *= *(float *)value;
+		curr = curr->next;
+	}
+	*(float *)result = result_curr;
 	return 0;
 }
