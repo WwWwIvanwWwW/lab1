@@ -15,7 +15,11 @@ struct Typeinfo {
 	int (*len_poly)(void *head);
 	int (*multiplication)(polynom *head, void *multiplier);
 	int (*fold_polynoms)(polynom *head1, polynom *head2, polynom **head_result);
-	int (*calculate_value)(polynom *head, void *value, void *sum);
+	int (*calculate_value)(polynom *head, void *value, void *result);
+	int (*multiply_polynoms)(polynom *head1, polynom *head2,
+							 polynom **head_result);
+	int (*composition_polynoms)(polynom *head1, polynom *head2,
+								polynom **head_result);
 };
 
 struct polynomial {

@@ -3,12 +3,22 @@
 int multiplication_int(polynom *head, void *multiplier);
 int fold_polynoms_int(polynom *head1, polynom *head2, polynom **head_result);
 int calculate_value_int(polynom *head, void *value, void *result);
+int multiply_polynoms_int(polynom *head1, polynom *head2,
+						  polynom **head_result);
+int composition_polynoms_int(polynom *head1, polynom *head2,
+							 polynom **head_result);
 
-Typeinfo typeinfo_int = {len_poly, multiplication_int, fold_polynoms_int,
-						 calculate_value_int};
+Typeinfo typeinfo_int = {len_poly,
+						 multiplication_int,
+						 fold_polynoms_int,
+						 calculate_value_int,
+						 multiply_polynoms_int,
+						 composition_polynoms_int};
 
 int multiplication_int(polynom *head, void *multiplier)
 {
+	puts("Start");
+	puts("Start1");
 	if (!head)
 		return 1;
 
@@ -103,5 +113,51 @@ int calculate_value_int(polynom *head, void *value, void *result)
 		curr = curr->next;
 	}
 	*(int *)result = result_curr;
+	return 0;
+}
+
+int multiply_polynoms_int(polynom *head1, polynom *head2, polynom **head_result)
+{
+	if (!head1 || !head2 || !head_result)
+		return 1;
+	polynom *curr1 = head1, *curr2 = head2, *curr_result = NULL;
+	int degree1 = 0, degree2 = 0, degree_res;
+
+	degree1 = len_poly(curr1);
+	degree2 = len_poly(curr2);
+	degree_res = degree1 + degree2;
+	*head_result = NULL;
+	for (int i = 0; i < degree_res - 1; i++) {
+		polynom *new_node = malloc(sizeof(polynom));
+		if (!new_node)
+			return 1;
+
+		new_node->coef = malloc(sizeof(int));
+		if (!new_node->coef) {
+			free(new_node);
+			return 1;
+		}
+
+		*(int *)new_node->coef = 0;
+		new_node->next = *head_result;
+		new_node->type = &typeinfo_int;
+		*head_result = new_node;
+	}
+
+	for (int i = 0; i < degree1; i++) {
+		curr2 = head2;
+		for (int j = 0; j < degree2; j++) {
+			polynom *res_node = *head_result;
+			int target_index = i + j;
+			for (int k = 0; k < target_index; k++) {
+				res_node = res_node->next;
+			}
+			*(int *)res_node->coef +=
+				(*(int *)curr1->coef) * (*(int *)curr2->coef);
+			curr2 = curr2->next;
+		}
+		curr1 = curr1->next;
+		// curr_result = *head_result;
+	}
 	return 0;
 }

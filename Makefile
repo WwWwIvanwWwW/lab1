@@ -1,14 +1,32 @@
 .PHONY: run clean
+CC = gcc
+CFLAGS =  -Iinclude #-Wall -Wextra
+OBJ_DIR = obj
+TARGET = run
 
-main.o: src/main.c
-	gcc -c src/main.c -o obj/main.o
-polynomial.o: src/polynomial.c
-	gcc -c src/polynomial.c -o obj/polynomial.o
-int_poly.o: src/int_poly.c
-	gcc -c src/int_poly.c -o obj/int_poly.o
-float_poly.o: src/float_poly.c
-	gcc -c src/float_poly.c -o obj/float_poly.o
-run: main.o polynomial.o int_poly.o float_poly.o
-	gcc -o run obj/main.o obj/polynomial.o obj/int_poly.o obj/float_poly.o
+OBJS = $(OBJ_DIR)/main.o \
+       $(OBJ_DIR)/polynomial.o \
+       $(OBJ_DIR)/int_poly.o \
+       $(OBJ_DIR)/float_poly.o
+
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) $^ -o $@
+
+$(OBJ_DIR)/main.o: src/main.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/polynomial.o: src/polynomial.c include/polynomial.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/int_poly.o: src/int_poly.c include/int_poly.h include/polynomial.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/float_poly.o: src/float_poly.c include/float_poly.h include/polynomial.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 clean:
-	rm -rf run a.out *.o
+	rm -f $(TARGET)
+	rm -rf $(OBJ_DIR)

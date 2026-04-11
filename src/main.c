@@ -7,9 +7,11 @@ int scan_poly(polynom **head, int num_type);
 int print_poly(polynom *head, int num_type);
 int main()
 {
-	int ch = -1;
 	polynom *head1 = NULL;
-	int num_type; // 1-int 2-complex
+	polynom *head2 = NULL;
+	polynom *head_result = NULL;
+
+	int error, ch = -1, num_type; // 1-int 2-complex
 	num_type = choose_number_type();
 	while (1) {
 		puts("\n1. Ввести многочлен");
@@ -50,23 +52,42 @@ int main()
 				puts("Введите первый многочлен.");
 				scan_poly(&head1, num_type);
 			}
-			polynom *head2 = NULL;
-			polynom *head_result = NULL;
+			head2 = NULL;
+			head_result = NULL;
 			puts("Введите второй многочлен.");
 			scan_poly(&head2, num_type);
 
 			head1->type->fold_polynoms(head1, head2, &head_result);
 			print_poly(head_result, num_type);
-
+			free_poly(head_result);
+			free_poly(head2);
 			continue;
 		case 4:
+			if (!head1) {
+				puts("Введите первый многочлен.");
+				scan_poly(&head1, num_type);
+			}
+			puts("Введите второй многочлен.");
+			scan_poly(&head2, num_type);
+			if (head1)
+				print_poly(head1, num_type);
+			if (head2)
+				print_poly(head2, num_type);
+			puts("\n");
+			error = head1->type->multiply_polynoms(head1, head2, &head_result);
+			if (!error) {
+				print_poly(head_result, num_type);
+			}
+			if (error)
+				puts("Ошибка вычисления.");
+			free_poly(head_result);
+			free_poly(head2);
 			continue;
 		case 5:
 			if (!head1) {
 				puts("Сначала введите многочлен.");
 				continue;
 			}
-			int error;
 
 			if (num_type == POLY_INT) {
 				int result, value;
