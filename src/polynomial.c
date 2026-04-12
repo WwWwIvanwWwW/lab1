@@ -2,7 +2,6 @@
 int len_poly(void *head)
 {
 	if (!head) {
-		printf("0\n");
 		return -1;
 	}
 	polynom *head1 = (polynom *)(head);
@@ -11,7 +10,6 @@ int len_poly(void *head)
 		n++;
 		head1 = head1->next;
 	}
-	printf("Степень %d\n", n);
 	return n;
 }
 int free_poly(polynom *head)

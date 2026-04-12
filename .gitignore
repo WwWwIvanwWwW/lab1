@@ -1,4 +1,5 @@
 *.o
 run
+test_run
 a.out
 *.pdf

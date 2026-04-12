@@ -35,11 +35,11 @@ int multiplication_float(polynom *head, void *multiplier, polynom **head_res)
 				new_node->type = &typeinfo_float;
 				*head_res = new_node;
 			} else {
-				free_poly(head_res);
+				free_poly(*head_res);
 				return 1;
 			}
 		} else {
-			free_poly(head_res);
+			free_poly(*head_res);
 			return 1;
 		}
 	}

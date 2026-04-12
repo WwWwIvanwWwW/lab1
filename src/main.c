@@ -22,7 +22,8 @@ int main()
 		puts("6. Композиция");
 		puts("9. Поменять тип чисел");
 		puts("0. Выход");
-		scanf("%d", &ch);
+		if (scanf("%d", &ch) == EOF)
+			ch = 0;
 		switch (ch) {
 		case 0:
 			free_poly(head1);
@@ -30,9 +31,12 @@ int main()
 		case 1:
 			scan_poly(&head1, num_type);
 			print_poly(head1, num_type);
-			// printf("%d\n", len(head1));
 			continue;
 		case 2:
+			if (!head1) {
+				puts("Введите многочлен.");
+				scan_poly(&head1, num_type);
+			}
 			while (1) {
 				int multiplier;
 				puts("Введите целый множитель.");
@@ -86,8 +90,8 @@ int main()
 			continue;
 		case 5:
 			if (!head1) {
-				puts("Сначала введите многочлен.");
-				continue;
+				puts("Введите первый многочлен.");
+				scan_poly(&head1, num_type);
 			}
 
 			if (num_type == POLY_INT) {
@@ -151,36 +155,50 @@ int main()
 			num_type = choose_number_type();
 			continue;
 		default:
+			while (getchar() != '\n')
+				;
 			continue;
 		}
+		while (getchar() != '\n')
+			;
 	}
 	return 0;
 }
 int choose_number_type()
 {
-	int ch = -1;
+	int ch = -1, result;
 	puts("С каким типом чисел работать?");
 
 	while (1) {
 		puts("1. Целые числа");
 		puts("2. Вещественные числа");
-		if (scanf("%d", &ch)) {
+		result = scanf("%d", &ch);
+		if (result == EOF)
+			exit(0);
+		if (result) {
 			if (ch > 2 || ch < 1) {
 				puts("Выберите 1 или 2.");
 			} else
 				return ch;
 		} else
 			puts("Выберите 1 или 2.");
+		while (getchar() != '\n')
+			;
 	}
 }
 int scan_poly(polynom **head, int num_type)
 {
+	int result;
 	if (num_type == 1) {
 		*head = NULL;
 		int poly_degree = -1;
 		while (1) {
 			printf("Введите степень многочлена: ");
-			if (scanf("%d", &poly_degree)) {
+			result = scanf("%d", &poly_degree);
+			if (result == EOF)
+				exit(0);
+
+			if (result) {
 				if (poly_degree < 0) {
 					puts("Степень многочлена не может быть отрицательна.");
 					continue;
@@ -202,7 +220,14 @@ int scan_poly(polynom **head, int num_type)
 				printf("Введите свободный коэффициент: ");
 			else
 				printf("Введите коэффициент при x^%d: ", i);
-			while (scanf("%d", &coeff) != 1) {
+			while (1) {
+				result = scanf("%d", &coeff);
+				if (result == EOF) {
+					free_poly(*head);
+					exit(0);
+				}
+				if (result > 0)
+					break;
 				printf("Введите целое число: ");
 				while (getchar() != '\n')
 					;
@@ -212,9 +237,9 @@ int scan_poly(polynom **head, int num_type)
 					*(int *)new_node->coef = coeff;
 					new_node->next = *head;
 
-					if (num_type == 1) { // POLY_INT
+					if (num_type == 1) {
 						new_node->type = &typeinfo_int;
-					} else if (num_type == 2) { // POLY_FLOAT (если будет)
+					} else if (num_type == 2) {
 						new_node->type = &typeinfo_float;
 					} else {
 						free(new_node->coef);
@@ -239,7 +264,11 @@ int scan_poly(polynom **head, int num_type)
 		int poly_degree = -1;
 		while (1) {
 			printf("Введите степень многочлена: ");
-			if (scanf("%d", &poly_degree)) {
+			result = scanf("%d", &poly_degree);
+			if (result == EOF)
+				exit(0);
+
+			if (result) {
 				if (poly_degree < 0) {
 					puts("Степень многочлена не может быть отрицательна.");
 					continue;
@@ -261,7 +290,13 @@ int scan_poly(polynom **head, int num_type)
 				printf("Введите свободный коэффициент: ");
 			else
 				printf("Введите коэффициент при x^%d: ", i);
-			while (scanf("%f", &coeff) != 1) {
+			while (1) {
+				result = scanf("%f", &coeff);
+				if (result == EOF) {
+					free_poly(*head);
+					free_poly(new_node);
+					exit(0);
+				}
 				printf("Введите вещественное число: ");
 				while (getchar() != '\n')
 					;
@@ -271,9 +306,9 @@ int scan_poly(polynom **head, int num_type)
 					*(float *)new_node->coef = coeff;
 					new_node->next = *head;
 
-					if (num_type == 1) { // POLY_INT
+					if (num_type == 1) {
 						new_node->type = &typeinfo_int;
-					} else if (num_type == 2) { // POLY_FLOAT (если будет)
+					} else if (num_type == 2) {
 						new_node->type = &typeinfo_float;
 					} else {
 						free(new_node->coef);
@@ -281,6 +316,7 @@ int scan_poly(polynom **head, int num_type)
 						fprintf(stderr, "Неизвестный тип чисел\n");
 						return 0;
 					}
+
 					*head = new_node;
 				} else {
 					puts("Ошибка выделения памяти для нового коэффициента.");
