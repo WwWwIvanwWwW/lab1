@@ -37,7 +37,8 @@ int main()
 				int multiplier;
 				puts("Введите целый множитель.");
 				if (scanf("%d", &multiplier)) {
-					head1->type->multiplication(head1, &multiplier);
+					head1->type->multiplication(head1, &multiplier,
+												&head_result);
 					while (getchar() != '\n')
 						;
 					break;
@@ -45,7 +46,7 @@ int main()
 				while (getchar() != '\n')
 					;
 			}
-			print_poly(head1, num_type);
+			print_poly(head_result, num_type);
 			continue;
 		case 3:
 			if (!head1) {
@@ -125,6 +126,26 @@ int main()
 			continue;
 
 		case 6:
+			if (!head1) {
+				puts("Введите первый многочлен.");
+				scan_poly(&head1, num_type);
+			}
+			puts("Введите второй многочлен.");
+			scan_poly(&head2, num_type);
+			if (head1)
+				print_poly(head1, num_type);
+			if (head2)
+				print_poly(head2, num_type);
+			puts("\n");
+			error =
+				head1->type->composition_polynoms(head1, head2, &head_result);
+			if (!error) {
+				print_poly(head_result, num_type);
+			}
+			if (error)
+				puts("Ошибка вычисления.");
+			free_poly(head_result);
+			free_poly(head2);
 			continue;
 		case 9:
 			num_type = choose_number_type();
