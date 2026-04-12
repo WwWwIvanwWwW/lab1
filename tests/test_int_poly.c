@@ -10,6 +10,8 @@
 #define CYAN "\033[36m"
 #define RESET "\033[0m"
 #pragma endregion
+#define SIZEBUFFERPOLYNOM 256
+#define SIZEBUFFERRESULT 32
 
 int tests_passed = 0;
 int tests_failed = 0;
@@ -102,19 +104,19 @@ void print_test_result(const char *test_name, int passed,
 	total_tests++;
 	if (passed) {
 		tests_passed++;
-		printf("✓ %s: УСПЕШНО\n", test_name);
+		printf("%s: " GREEN "УСПЕШНО\n" RESET, test_name);
 	} else {
 		tests_failed++;
-		printf("✗ %s: ОШИБКА\n", test_name);
-		printf("  Входные данные: %s\n", input_desc);
-		printf("  Ожидалось: %s\n", expected);
-		printf("  Получено: %s\n", actual);
+		printf("%s: " RED "ОШИБКА\n" RESET, test_name);
+		printf("  Входные данные: %s\n" RESET, input_desc);
+		printf("  Ожидалось: %s\n" RESET, expected);
+		printf("  Получено: %s\n" RESET, actual);
 	}
 }
 
 void test_len_poly()
 {
-	printf("\n=== Тестирование len_poly ===\n");
+	printf(MAGENTA "\n=== Тестирование len_poly ===\n" RESET);
 
 	int result = len_poly(NULL);
 	print_test_result("len_poly(NULL)", result == -1, "NULL", "-1",
@@ -123,7 +125,7 @@ void test_len_poly()
 	int coefs1[] = {5};
 	polynom *p1 = create_polynom_int(coefs1, 0);
 	result = len_poly(p1);
-	char expected[32], actual[32];
+	char expected[SIZEBUFFERRESULT], actual[SIZEBUFFERRESULT];
 	sprintf(expected, "%d", 1);
 	sprintf(actual, "%d", result);
 	print_test_result("len_poly(полином степени 0)", result == 1, "полином [5]",
@@ -142,7 +144,7 @@ void test_len_poly()
 
 void test_multiplication_int()
 {
-	printf("\n=== Тестирование multiplication_int ===\n");
+	printf(MAGENTA "\n=== Тестирование multiplication_int ===\n" RESET);
 
 	int coefs1[] = {1, 2, 3};
 	polynom *p1 = create_polynom_int(coefs1, 2);
@@ -153,10 +155,10 @@ void test_multiplication_int()
 	int expected_coefs[] = {2, 4, 6};
 	polynom *expected = create_polynom_int(expected_coefs, 2);
 
-	char input_desc[256];
+	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "полином [1, 2, 3], множитель %d", multiplier);
 
-	char expected_str[256], actual_str[256];
+	char expected_str[SIZEBUFFERPOLYNOM], actual_str[SIZEBUFFERPOLYNOM];
 	print_polynom_for_test(expected);
 	sprintf(expected_str, "[2, 4, 6]");
 
@@ -229,7 +231,7 @@ void test_multiplication_int()
 
 void test_fold_polynoms_int()
 {
-	printf("\n=== Тестирование fold_polynoms_int ===\n");
+	printf(MAGENTA "\n=== Тестирование fold_polynoms_int ===\n" RESET);
 
 	int coefs1[] = {1, 2, 3};
 	int coefs2[] = {4, 5, 6};
@@ -242,10 +244,10 @@ void test_fold_polynoms_int()
 	int expected_coefs[] = {5, 7, 9};
 	polynom *expected = create_polynom_int(expected_coefs, 2);
 
-	char input_desc[256];
+	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "полином1 [1, 2, 3], полином2 [4, 5, 6]");
 
-	char expected_str[256], actual_str[256];
+	char expected_str[SIZEBUFFERPOLYNOM], actual_str[SIZEBUFFERPOLYNOM];
 	strcpy(expected_str, "[5, 7, 9]");
 
 	print_test_result("fold_polynoms_int (одинаковая степень)",
@@ -306,7 +308,7 @@ void test_fold_polynoms_int()
 
 void test_calculate_value_int()
 {
-	printf("\n=== Тестирование calculate_value_int ===\n");
+	printf(MAGENTA "\n=== Тестирование calculate_value_int ===\n" RESET);
 
 	int coefs1[] = {1, 2, 3};
 	polynom *p1 = create_polynom_int(coefs1, 2);
@@ -316,10 +318,10 @@ void test_calculate_value_int()
 
 	int expected = 1 + 2 * 2 + 3 * 4;
 
-	char input_desc[256];
+	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "полином [1, 2, 3], x = %d", x);
 
-	char expected_str[32], actual_str[32];
+	char expected_str[SIZEBUFFERRESULT], actual_str[SIZEBUFFERRESULT];
 	sprintf(expected_str, "%d", expected);
 	sprintf(actual_str, "%d", result);
 
@@ -364,7 +366,7 @@ void test_calculate_value_int()
 
 void test_multiply_polynoms_int()
 {
-	printf("\n=== Тестирование multiply_polynoms_int ===\n");
+	printf(MAGENTA "\n=== Тестирование multiply_polynoms_int ===\n" RESET);
 
 	int coefs1[] = {1, 1};
 	int coefs2[] = {1, 1};
@@ -377,7 +379,7 @@ void test_multiply_polynoms_int()
 	int expected_coefs[] = {1, 2, 1};
 	polynom *expected = create_polynom_int(expected_coefs, 2);
 
-	char input_desc[256];
+	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "полином1 [1, 1], полином2 [1, 1]");
 
 	print_test_result("multiply_polynoms_int (1+x)*(1+x)",
@@ -436,7 +438,7 @@ void test_multiply_polynoms_int()
 
 void test_composition_polynoms_int()
 {
-	printf("\n=== Тестирование composition_polynoms_int ===\n");
+	printf(MAGENTA "\n=== Тестирование composition_polynoms_int ===\n" RESET);
 
 	int coefs1[] = {1, 1};
 	int coefs2[] = {0, 1};
@@ -449,7 +451,7 @@ void test_composition_polynoms_int()
 	int expected_coefs[] = {1, 1};
 	polynom *expected = create_polynom_int(expected_coefs, 1);
 
-	char input_desc[256];
+	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "P=[1, 1], Q=[0, 1]");
 
 	print_test_result("composition_polynoms_int P(x)=1+x, Q(x)=x",
@@ -512,9 +514,9 @@ int main()
 	if (total_tests > 0) {
 		success = tests_passed * 100 / total_tests;
 	}
-	printf("========================================\n");
-	printf("    ТЕСТИРОВАНИЕ ФУНКЦИЙ int_poly.c\n");
-	printf("========================================\n");
+	printf("========================================\n" RESET);
+	printf("    ТЕСТИРОВАНИЕ ФУНКЦИЙ int_poly.c\n" RESET);
+	printf("========================================\n" RESET);
 
 	test_len_poly();
 	test_multiplication_int();
@@ -527,20 +529,20 @@ int main()
 		success = tests_passed * 100 / total_tests;
 	}
 
-	printf(YELLOW "\n==========================================\n");
-	printf("           РЕЗУЛЬТАТЫ ТЕСТИРОВАНИЯ\n\n" RESET);
-	printf(CYAN " Всего тестов: %d\n" RESET, total_tests);
-	printf(GREEN "Успешно пройдено: %d\n" RESET, tests_passed);
+	printf(YELLOW "\n==========================================\n" RESET);
+	printf(BLUE "           РЕЗУЛЬТАТЫ ТЕСТИРОВАНИЯ\n\n" RESET RESET);
+	printf(CYAN " Всего тестов: %d\n" RESET RESET, total_tests);
+	printf(GREEN "Успешно пройдено: %d\n" RESET RESET, tests_passed);
 	if (success == 100) {
-		printf(GREEN "Провалено: %d\n", tests_failed);
-		printf("Успешность: %d%%\n" RESET, success);
+		printf(GREEN "Провалено: %d\n" RESET, tests_failed);
+		printf("Успешность: %d%%\n" RESET RESET, success);
 	}
 
 	else {
-		printf(RED "Провалено: %d\n" RESET, tests_failed);
-		printf(YELLOW "Успешность: %d%%\n" RESET, success);
+		printf(RED "Провалено: %d\n" RESET RESET, tests_failed);
+		printf(YELLOW "Успешность: %d%%\n" RESET RESET, success);
 	}
-	printf(YELLOW "==========================================\n" RESET);
+	printf(YELLOW "==========================================\n" RESET RESET);
 
 	return tests_failed > 0 ? 1 : 0;
 }
