@@ -1,5 +1,5 @@
 .PHONY: run clean test
-CFLAGS = -Iinclude -lm #-Wall -Wextra
+CFLAGS = -Iinclude -lm -w #-Wall -Wextra
 TARGET = run
 TEST_TARGET = test_run
 
