@@ -1,47 +1,54 @@
 .PHONY: run clean test
-CC = gcc
-CFLAGS =  -Iinclude #-Wall -Wextra
-OBJ_DIR = obj
+CFLAGS = -Iinclude -lm #-Wall -Wextra
 TARGET = run
 TEST_TARGET = test_run
 
 
-OBJS = $(OBJ_DIR)/main.o \
-       $(OBJ_DIR)/polynomial.o \
-       $(OBJ_DIR)/int_poly.o \
-       $(OBJ_DIR)/float_poly.o
-TEST_OBJS = $(OBJ_DIR)/test_int_poly.o \
-            $(OBJ_DIR)/polynomial.o \
-            $(OBJ_DIR)/int_poly.o
+OBJS = obj/main.o \
+       obj/polynomial.o \
+       obj/int_poly.o \
+       obj/float_poly.o
 
-$(OBJ_DIR):
-	mkdir -p $(OBJ_DIR)
+TEST_OBJS = obj/test_run.o \
+            obj/test_int_poly.o \
+            obj/test_float_poly.o \
+            obj/polynomial.o \
+            obj/int_poly.o \
+            obj/float_poly.o
+
+obj:
+	mkdir -p obj
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) $^ -o $@
+	gcc $(CFLAGS) $^ -o $@
 
 $(TEST_TARGET): $(TEST_OBJS)
-	$(CC) $(CFLAGS) $^ -o $@
+	gcc $(CFLAGS) $^ -o $@
 
-$(OBJ_DIR)/main.o: src/main.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+obj/main.o: src/main.c | obj
+	gcc $(CFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/polynomial.o: src/polynomial.c include/polynomial.h | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+obj/polynomial.o: src/polynomial.c include/polynomial.h | obj
+	gcc $(CFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/int_poly.o: src/int_poly.c include/polynomial.h | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+obj/int_poly.o: src/int_poly.c include/polynomial.h | obj
+	gcc $(CFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/float_poly.o: src/float_poly.c include/polynomial.h | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+obj/float_poly.o: src/float_poly.c include/polynomial.h | obj
+	gcc $(CFLAGS) -c $< -o $@
 
+obj/test_run.o: tests/test_run.c | obj
+	gcc $(CFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/test_int_poly.o: tests/test_int_poly.c include/polynomial.h | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+obj/test_int_poly.o: tests/test_int_poly.c include/polynomial.h | obj
+	gcc $(CFLAGS) -c $< -o $@
 
+obj/test_float_poly.o: tests/test_float_poly.c include/polynomial.h | obj
+	gcc $(CFLAGS) -c $< -o $@
 
 test: $(TEST_TARGET)
+	./$(TEST_TARGET)
 
 clean:
 	rm -f $(TARGET) $(TEST_TARGET)
-	rm -rf $(OBJ_DIR)
+	rm -rf obj

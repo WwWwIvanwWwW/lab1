@@ -13,9 +13,9 @@
 #define SIZEBUFFERPOLYNOM 256
 #define SIZEBUFFERRESULT 32
 
-int tests_passed = 0;
-int tests_failed = 0;
-int total_tests = 0;
+extern int tests_passed;
+extern int tests_failed;
+extern int total_tests;
 
 polynom *create_polynom_int(int *coefs, int degree)
 {
@@ -48,7 +48,7 @@ polynom *create_polynom_int(int *coefs, int degree)
 	return head;
 }
 
-int compare_polynoms(polynom *p1, polynom *p2)
+int compare_polynoms_int(polynom *p1, polynom *p2)
 {
 	if (!p1 && !p2)
 		return 1;
@@ -74,7 +74,7 @@ int compare_polynoms(polynom *p1, polynom *p2)
 	return 1;
 }
 
-void print_polynom_for_test(polynom *head)
+void print_polynom_for_test_int(polynom *head)
 {
 	if (!head) {
 		printf("NULL");
@@ -97,14 +97,14 @@ void print_polynom_for_test(polynom *head)
 	printf("]");
 }
 
-void print_test_result(const char *test_name, int passed,
-					   const char *input_desc, const char *expected,
-					   const char *actual)
+void print_test_result_int(const char *test_name, int passed,
+						   const char *input_desc, const char *expected,
+						   const char *actual)
 {
 	total_tests++;
 	if (passed) {
 		tests_passed++;
-		printf("%s: " GREEN "УСПЕШНО\n" RESET, test_name);
+		// printf("%s: " GREEN "УСПЕШНО\n" RESET, test_name);
 	} else {
 		tests_failed++;
 		printf("%s: " RED "ОШИБКА\n" RESET, test_name);
@@ -114,13 +114,13 @@ void print_test_result(const char *test_name, int passed,
 	}
 }
 
-void test_len_poly()
+void test_len_poly_int()
 {
 	printf(MAGENTA "\n=== Тестирование len_poly ===\n" RESET);
 
 	int result = len_poly(NULL);
-	print_test_result("len_poly(NULL)", result == -1, "NULL", "-1",
-					  result == -1 ? "-1" : "другое значение");
+	print_test_result_int("len_poly(NULL)", result == -1, "NULL", "-1",
+						  result == -1 ? "-1" : "другое значение");
 
 	int coefs1[] = {5};
 	polynom *p1 = create_polynom_int(coefs1, 0);
@@ -128,8 +128,8 @@ void test_len_poly()
 	char expected[SIZEBUFFERRESULT], actual[SIZEBUFFERRESULT];
 	sprintf(expected, "%d", 1);
 	sprintf(actual, "%d", result);
-	print_test_result("len_poly(полином степени 0)", result == 1, "полином [5]",
-					  expected, actual);
+	print_test_result_int("len_poly(полином степени 0)", result == 1,
+						  "полином [5]", expected, actual);
 	free_poly(p1);
 
 	int coefs2[] = {1, 2, 3, 4};
@@ -137,8 +137,8 @@ void test_len_poly()
 	result = len_poly(p2);
 	sprintf(expected, "%d", 4);
 	sprintf(actual, "%d", result);
-	print_test_result("len_poly(полином степени 3)", result == 4,
-					  "полином [1, 2, 3, 4]", expected, actual);
+	print_test_result_int("len_poly(полином степени 3)", result == 4,
+						  "полином [1, 2, 3, 4]", expected, actual);
 	free_poly(p2);
 }
 
@@ -159,7 +159,6 @@ void test_multiplication_int()
 	sprintf(input_desc, "полином [1, 2, 3], множитель %d", multiplier);
 
 	char expected_str[SIZEBUFFERPOLYNOM], actual_str[SIZEBUFFERPOLYNOM];
-	print_polynom_for_test(expected);
 	sprintf(expected_str, "[2, 4, 6]");
 
 	if (result) {
@@ -181,9 +180,9 @@ void test_multiplication_int()
 		strcpy(actual_str, "NULL");
 	}
 
-	print_test_result("multiplication_int (умножение на 2)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  expected_str, actual_str);
+	print_test_result_int("multiplication_int (умножение на 2)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, expected_str, actual_str);
 
 	free_poly(p1);
 	free_poly(expected);
@@ -200,9 +199,9 @@ void test_multiplication_int()
 
 	sprintf(input_desc, "полином [5, -3, 2], множитель 0");
 
-	print_test_result("multiplication_int (умножение на 0)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[0, 0, 0]", actual_str);
+	print_test_result_int("multiplication_int (умножение на 0)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[0, 0, 0]", actual_str);
 
 	free_poly(p2);
 	free_poly(expected);
@@ -220,9 +219,9 @@ void test_multiplication_int()
 	sprintf(input_desc, "полином [1, -2, 3, -4], множитель -1");
 	sprintf(expected_str, "[-1, 2, -3, 4]");
 
-	print_test_result("multiplication_int (умножение на -1)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  expected_str, actual_str);
+	print_test_result_int("multiplication_int (умножение на -1)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, expected_str, actual_str);
 
 	free_poly(p3);
 	free_poly(expected);
@@ -250,9 +249,9 @@ void test_fold_polynoms_int()
 	char expected_str[SIZEBUFFERPOLYNOM], actual_str[SIZEBUFFERPOLYNOM];
 	strcpy(expected_str, "[5, 7, 9]");
 
-	print_test_result("fold_polynoms_int (одинаковая степень)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  expected_str, "[5, 7, 9]");
+	print_test_result_int("fold_polynoms_int (одинаковая степень)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, expected_str, "[5, 7, 9]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -273,9 +272,9 @@ void test_fold_polynoms_int()
 	sprintf(input_desc, "полином1 [1, 2], полином2 [3, 4, 5, 6]");
 	strcpy(expected_str, "[4, 6, 5, 6]");
 
-	print_test_result("fold_polynoms_int (разная степень)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  expected_str, "[4, 6, 5, 6]");
+	print_test_result_int("fold_polynoms_int (разная степень)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, expected_str, "[4, 6, 5, 6]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -296,9 +295,9 @@ void test_fold_polynoms_int()
 	sprintf(input_desc, "полином1 [1, -2, 3], полином2 [-1, 2, -3]");
 	strcpy(expected_str, "[0, 0, 0]");
 
-	print_test_result("fold_polynoms_int (отрицательные коэффициенты)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  expected_str, "[0, 0, 0]");
+	print_test_result_int("fold_polynoms_int (отрицательные коэффициенты)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, expected_str, "[0, 0, 0]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -325,9 +324,9 @@ void test_calculate_value_int()
 	sprintf(expected_str, "%d", expected);
 	sprintf(actual_str, "%d", result);
 
-	print_test_result("calculate_value_int (x = 2)",
-					  !error && result == expected, input_desc, expected_str,
-					  actual_str);
+	print_test_result_int("calculate_value_int (x = 2)",
+						  !error && result == expected, input_desc,
+						  expected_str, actual_str);
 
 	free_poly(p1);
 
@@ -341,9 +340,9 @@ void test_calculate_value_int()
 	sprintf(expected_str, "%d", expected);
 	sprintf(actual_str, "%d", result);
 
-	print_test_result("calculate_value_int (константа)",
-					  !error && result == expected, input_desc, expected_str,
-					  actual_str);
+	print_test_result_int("calculate_value_int (константа)",
+						  !error && result == expected, input_desc,
+						  expected_str, actual_str);
 
 	free_poly(p1);
 
@@ -357,9 +356,9 @@ void test_calculate_value_int()
 	sprintf(expected_str, "%d", expected);
 	sprintf(actual_str, "%d", result);
 
-	print_test_result("calculate_value_int (x = -1)",
-					  !error && result == expected, input_desc, expected_str,
-					  actual_str);
+	print_test_result_int("calculate_value_int (x = -1)",
+						  !error && result == expected, input_desc,
+						  expected_str, actual_str);
 
 	free_poly(p1);
 }
@@ -382,9 +381,9 @@ void test_multiply_polynoms_int()
 	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "полином1 [1, 1], полином2 [1, 1]");
 
-	print_test_result("multiply_polynoms_int (1+x)*(1+x)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[1, 2, 1]", "[1, 2, 1]");
+	print_test_result_int("multiply_polynoms_int (1+x)*(1+x)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[1, 2, 1]", "[1, 2, 1]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -404,9 +403,9 @@ void test_multiply_polynoms_int()
 
 	sprintf(input_desc, "полином1 [1, 2], полином2 [3, 4]");
 
-	print_test_result("multiply_polynoms_int (1+2x)*(3+4x)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[3, 10, 8]", "[3, 10, 8]");
+	print_test_result_int("multiply_polynoms_int (1+2x)*(3+4x)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[3, 10, 8]", "[3, 10, 8]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -426,9 +425,9 @@ void test_multiply_polynoms_int()
 
 	sprintf(input_desc, "полином1 [5], полином2 [1, 2, 3]");
 
-	print_test_result("multiply_polynoms_int (константа * полином)",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[5, 10, 15]", "[5, 10, 15]");
+	print_test_result_int("multiply_polynoms_int (константа * полином)",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[5, 10, 15]", "[5, 10, 15]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -454,9 +453,9 @@ void test_composition_polynoms_int()
 	char input_desc[SIZEBUFFERPOLYNOM];
 	sprintf(input_desc, "P=[1, 1], Q=[0, 1]");
 
-	print_test_result("composition_polynoms_int P(x)=1+x, Q(x)=x",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[1, 1]", "[1, 1]");
+	print_test_result_int("composition_polynoms_int P(x)=1+x, Q(x)=x",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[1, 1]", "[1, 1]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -476,9 +475,9 @@ void test_composition_polynoms_int()
 
 	sprintf(input_desc, "P=[0, 0, 1], Q=[1, 1]");
 
-	print_test_result("composition_polynoms_int P(x)=x^2, Q(x)=1+x",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[1, 2, 1]", "[1, 2, 1]");
+	print_test_result_int("composition_polynoms_int P(x)=x^2, Q(x)=1+x",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[1, 2, 1]", "[1, 2, 1]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -498,9 +497,9 @@ void test_composition_polynoms_int()
 
 	sprintf(input_desc, "P=[1, 2, 1], Q=[2]");
 
-	print_test_result("composition_polynoms_int P(x)=1+2x+x^2, Q(x)=2",
-					  !error && compare_polynoms(result, expected), input_desc,
-					  "[9]", "[9]");
+	print_test_result_int("composition_polynoms_int P(x)=1+2x+x^2, Q(x)=2",
+						  !error && compare_polynoms_int(result, expected),
+						  input_desc, "[9]", "[9]");
 
 	free_poly(p1);
 	free_poly(p2);
@@ -508,41 +507,14 @@ void test_composition_polynoms_int()
 	free_poly(result);
 }
 
-int main()
+void run_int_tests(void)
 {
-	int success = 0;
-	if (total_tests > 0) {
-		success = tests_passed * 100 / total_tests;
-	}
-	printf("========================================\n" RESET);
-	printf("    ТЕСТИРОВАНИЕ ФУНКЦИЙ int_poly.c\n" RESET);
-	printf("========================================\n" RESET);
+	printf(MAGENTA "\n=== ТЕСТИРОВАНИЕ int_poly ===\n" RESET);
 
-	test_len_poly();
+	test_len_poly_int();
 	test_multiplication_int();
 	test_fold_polynoms_int();
 	test_calculate_value_int();
 	test_multiply_polynoms_int();
 	test_composition_polynoms_int();
-
-	if (total_tests > 0) {
-		success = tests_passed * 100 / total_tests;
-	}
-
-	printf(YELLOW "\n==========================================\n" RESET);
-	printf(BLUE "           РЕЗУЛЬТАТЫ ТЕСТИРОВАНИЯ\n\n" RESET RESET);
-	printf(CYAN " Всего тестов: %d\n" RESET RESET, total_tests);
-	printf(GREEN "Успешно пройдено: %d\n" RESET RESET, tests_passed);
-	if (success == 100) {
-		printf(GREEN "Провалено: %d\n" RESET, tests_failed);
-		printf("Успешность: %d%%\n" RESET RESET, success);
-	}
-
-	else {
-		printf(RED "Провалено: %d\n" RESET RESET, tests_failed);
-		printf(YELLOW "Успешность: %d%%\n" RESET RESET, success);
-	}
-	printf(YELLOW "==========================================\n" RESET RESET);
-
-	return tests_failed > 0 ? 1 : 0;
 }

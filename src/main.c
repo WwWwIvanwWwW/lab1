@@ -287,17 +287,17 @@ int scan_poly(polynom **head, int num_type)
 			float coeff;
 			polynom *new_node;
 			if (i == 0)
-				printf("Введите свободный коэффициент: ");
+				puts("Введите свободный коэффициент: ");
 			else
 				printf("Введите коэффициент при x^%d: ", i);
 			while (1) {
 				result = scanf("%f", &coeff);
 				if (result == EOF) {
-					free_poly(*head);
-					free_poly(new_node);
 					exit(0);
 				}
-				printf("Введите вещественное число: ");
+				if (result > 0)
+					break;
+				printf("Введите целое число: ");
 				while (getchar() != '\n')
 					;
 			}
@@ -305,18 +305,7 @@ int scan_poly(polynom **head, int num_type)
 				if (new_node->coef = malloc(sizeof(float))) {
 					*(float *)new_node->coef = coeff;
 					new_node->next = *head;
-
-					if (num_type == 1) {
-						new_node->type = &typeinfo_int;
-					} else if (num_type == 2) {
-						new_node->type = &typeinfo_float;
-					} else {
-						free(new_node->coef);
-						free(new_node);
-						fprintf(stderr, "Неизвестный тип чисел\n");
-						return 0;
-					}
-
+					new_node->type = &typeinfo_float;
 					*head = new_node;
 				} else {
 					puts("Ошибка выделения памяти для нового коэффициента.");
