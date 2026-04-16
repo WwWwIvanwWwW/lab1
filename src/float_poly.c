@@ -20,29 +20,49 @@ int multiplication_float(polynom *head, void *multiplier, polynom **head_res)
 		return 1;
 
 	*head_res = NULL;
-	polynom *new_node, *head_copy = head;
-	int multi = *(float *)multiplier;
-	int n = len_poly(head_copy) - 1;
-	for (int i = n; i >= 0; i--) {
+	polynom *new_node, *head_copy;
+	float multi = *(float *)multiplier;
+	int n = len_poly(head);
+
+	if (n <= 0)
+		return 1;
+
+	for (int i = 0; i < n; i++) {
 		head_copy = head;
 		for (int j = 0; j < i; j++) {
 			head_copy = head_copy->next;
 		}
-		if (new_node = malloc(sizeof(polynom))) {
-			if (new_node->coef = malloc(sizeof(int))) {
-				*(float *)new_node->coef = (*(float *)head_copy->coef) * multi;
-				new_node->next = *head_res;
-				new_node->type = &typeinfo_float;
-				*head_res = new_node;
-			} else {
-				free_poly(*head_res);
-				return 1;
-			}
-		} else {
+
+		new_node = malloc(sizeof(polynom));
+		if (!new_node) {
 			free_poly(*head_res);
+			*head_res = NULL;
 			return 1;
 		}
+
+		new_node->coef = malloc(sizeof(float));
+		if (!new_node->coef) {
+			free(new_node);
+			free_poly(*head_res);
+			*head_res = NULL;
+			return 1;
+		}
+
+		*(float *)new_node->coef = (*(float *)head_copy->coef) * multi;
+		new_node->next = NULL;
+		new_node->type = &typeinfo_float;
+
+		if (*head_res == NULL) {
+			*head_res = new_node;
+		} else {
+			polynom *temp = *head_res;
+			while (temp->next) {
+				temp = temp->next;
+			}
+			temp->next = new_node;
+		}
 	}
+
 	return 0;
 }
 

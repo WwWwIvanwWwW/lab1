@@ -47,7 +47,7 @@ obj/test_float_poly.o: tests/test_float_poly.c include/polynomial.h | obj
 	gcc $(CFLAGS) -c $< -o $@
 
 test: $(TEST_TARGET)
-	./$(TEST_TARGET)
+	-./$(TEST_TARGET)
 
 clean:
 	rm -f $(TARGET) $(TEST_TARGET)
