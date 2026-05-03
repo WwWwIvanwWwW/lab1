@@ -236,18 +236,7 @@ int scan_poly(polynom **head, int num_type)
 				if (new_node->coef = malloc(sizeof(int))) {
 					*(int *)new_node->coef = coeff;
 					new_node->next = *head;
-
-					if (num_type == 1) {
-						new_node->type = &typeinfo_int;
-					} else if (num_type == 2) {
-						new_node->type = &typeinfo_float;
-					} else {
-						free(new_node->coef);
-						free(new_node);
-						fprintf(stderr, "Неизвестный тип чисел\n");
-						return 0;
-					}
-
+					new_node->type = (Typeinfo *)get_typeinfo_int();
 					*head = new_node;
 				} else {
 					puts("Ошибка выделения памяти для нового коэффициента.");
@@ -305,7 +294,7 @@ int scan_poly(polynom **head, int num_type)
 				if (new_node->coef = malloc(sizeof(float))) {
 					*(float *)new_node->coef = coeff;
 					new_node->next = *head;
-					new_node->type = &typeinfo_float;
+					new_node->type = (Typeinfo *)get_typeinfo_float();
 					*head = new_node;
 				} else {
 					puts("Ошибка выделения памяти для нового коэффициента.");

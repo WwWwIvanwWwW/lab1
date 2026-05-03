@@ -1,3 +1,4 @@
+// float_poly.c
 #include "../include/polynomial.h"
 
 int multiplication_float(polynom *head, void *multiplier, polynom **head_res);
@@ -7,39 +8,40 @@ int multiply_polynoms_float(polynom *head1, polynom *head2,
 							polynom **head_result);
 int composition_polynoms_float(polynom *head1, polynom *head2,
 							   polynom **head_result);
-Typeinfo typeinfo_float = {len_poly,
-						   multiplication_float,
-						   fold_polynoms_float,
-						   calculate_value_float,
-						   multiply_polynoms_float,
-						   composition_polynoms_float};
+
+const Typeinfo *get_typeinfo_float(void)
+{
+	static const Typeinfo typeinfo_float = {
+		.len_poly = len_poly,
+		.multiplication = multiplication_float,
+		.fold_polynoms = fold_polynoms_float,
+		.calculate_value = calculate_value_float,
+		.multiply_polynoms = multiply_polynoms_float,
+		.composition_polynoms = composition_polynoms_float};
+	return &typeinfo_float;
+}
 
 int multiplication_float(polynom *head, void *multiplier, polynom **head_res)
 {
 	if (!head || !head_res)
 		return 1;
-
 	*head_res = NULL;
 	polynom *new_node, *head_copy;
 	float multi = *(float *)multiplier;
 	int n = len_poly(head);
-
 	if (n <= 0)
 		return 1;
 
 	for (int i = 0; i < n; i++) {
 		head_copy = head;
-		for (int j = 0; j < i; j++) {
+		for (int j = 0; j < i; j++)
 			head_copy = head_copy->next;
-		}
-
 		new_node = malloc(sizeof(polynom));
 		if (!new_node) {
 			free_poly(*head_res);
 			*head_res = NULL;
 			return 1;
 		}
-
 		new_node->coef = malloc(sizeof(float));
 		if (!new_node->coef) {
 			free(new_node);
@@ -47,22 +49,19 @@ int multiplication_float(polynom *head, void *multiplier, polynom **head_res)
 			*head_res = NULL;
 			return 1;
 		}
-
 		*(float *)new_node->coef = (*(float *)head_copy->coef) * multi;
 		new_node->next = NULL;
-		new_node->type = &typeinfo_float;
+		new_node->type = (Typeinfo *)get_typeinfo_float();
 
-		if (*head_res == NULL) {
+		if (*head_res == NULL)
 			*head_res = new_node;
-		} else {
+		else {
 			polynom *temp = *head_res;
-			while (temp->next) {
+			while (temp->next)
 				temp = temp->next;
-			}
 			temp->next = new_node;
 		}
 	}
-
 	return 0;
 }
 
@@ -70,7 +69,7 @@ int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result)
 {
 	int len1 = len_poly(head1);
 	int len2 = len_poly(head2);
-	int difference_len, max_len, coef;
+	int difference_len, max_len;
 	polynom *curr1, *curr2, *max_poly, *min_poly;
 	*head_result = NULL;
 
@@ -85,27 +84,26 @@ int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result)
 		max_len = len1;
 		difference_len = len1 - len2;
 	}
+
 	for (int i = 0; i < difference_len; i++) {
 		curr1 = max_poly;
 		for (int j = 1; j < max_len - i; j++)
 			curr1 = curr1->next;
 		polynom *new_node;
-
-		if (new_node = malloc(sizeof(polynom))) {
-			if (new_node->coef = malloc(sizeof(float))) {
-				*(float *)new_node->coef = *(float *)curr1->coef;
-				new_node->next = *head_result;
-				*head_result = new_node;
-			} else {
-				puts("Ошибка выделения памяти для нового коэффициента.");
-				free(new_node);
-				return 1;
-			}
+		if ((new_node = malloc(sizeof(polynom))) &&
+			(new_node->coef = malloc(sizeof(float)))) {
+			*(float *)new_node->coef = *(float *)curr1->coef;
+			new_node->next = *head_result;
+			new_node->type = (Typeinfo *)get_typeinfo_float();
+			*head_result = new_node;
 		} else {
-			puts("Ошибка выделения памяти для нового узла.");
+			puts("Ошибка выделения памяти для нового коэффициента.");
+			if (new_node)
+				free(new_node);
 			return 1;
 		}
 	}
+
 	for (int i = 0; i < max_len - difference_len; i++) {
 		curr1 = max_poly;
 		curr2 = min_poly;
@@ -114,20 +112,17 @@ int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result)
 			curr2 = curr2->next;
 		}
 		polynom *new_node;
-
-		if (new_node = malloc(sizeof(polynom))) {
-			if (new_node->coef = malloc(sizeof(float))) {
-				*(float *)new_node->coef =
-					*(float *)curr1->coef + *(float *)curr2->coef;
-				new_node->next = *head_result;
-				*head_result = new_node;
-			} else {
-				puts("Ошибка выделения памяти для нового коэффициента.");
-				free(new_node);
-				return 1;
-			}
+		if ((new_node = malloc(sizeof(polynom))) &&
+			(new_node->coef = malloc(sizeof(float)))) {
+			*(float *)new_node->coef =
+				*(float *)curr1->coef + *(float *)curr2->coef;
+			new_node->next = *head_result;
+			new_node->type = (Typeinfo *)get_typeinfo_float();
+			*head_result = new_node;
 		} else {
-			puts("Ошибка выделения памяти для нового узла.");
+			puts("Ошибка выделения памяти для нового коэффициента.");
+			if (new_node)
+				free(new_node);
 			return 1;
 		}
 	}
@@ -138,11 +133,9 @@ int calculate_value_float(polynom *head, void *value, void *result)
 {
 	if (!head || !value || !result)
 		return 1;
-
 	polynom *curr = head;
 	float result_curr = 0;
 	float value_copy = 1.0;
-
 	while (curr) {
 		result_curr += (*(float *)curr->coef) * value_copy;
 		value_copy *= *(float *)value;
@@ -157,27 +150,24 @@ int multiply_polynoms_float(polynom *head1, polynom *head2,
 {
 	if (!head1 || !head2 || !head_result)
 		return 1;
-	polynom *curr1 = head1, *curr2 = head2, *curr_result = NULL;
-	int degree1 = 0, degree2 = 0, degree_res;
-
-	degree1 = len_poly(curr1);
-	degree2 = len_poly(curr2);
-	degree_res = degree1 + degree2;
+	polynom *curr1 = head1, *curr2 = head2;
+	int degree1 = len_poly(curr1);
+	int degree2 = len_poly(curr2);
+	int degree_res = degree1 + degree2;
 	*head_result = NULL;
+
 	for (int i = 0; i < degree_res - 1; i++) {
 		polynom *new_node = malloc(sizeof(polynom));
 		if (!new_node)
 			return 1;
-
 		new_node->coef = malloc(sizeof(float));
 		if (!new_node->coef) {
 			free(new_node);
 			return 1;
 		}
-
 		*(float *)new_node->coef = 0;
 		new_node->next = *head_result;
-		new_node->type = &typeinfo_float;
+		new_node->type = (Typeinfo *)get_typeinfo_float();
 		*head_result = new_node;
 	}
 
@@ -186,15 +176,13 @@ int multiply_polynoms_float(polynom *head1, polynom *head2,
 		for (int j = 0; j < degree2; j++) {
 			polynom *res_node = *head_result;
 			int target_index = i + j;
-			for (int k = 0; k < target_index; k++) {
+			for (int k = 0; k < target_index; k++)
 				res_node = res_node->next;
-			}
 			*(float *)res_node->coef +=
 				(*(float *)curr1->coef) * (*(float *)curr2->coef);
 			curr2 = curr2->next;
 		}
 		curr1 = curr1->next;
-		// curr_result = *head_result;
 	}
 	return 0;
 }
@@ -205,37 +193,33 @@ int composition_polynoms_float(polynom *head1, polynom *head2,
 	if (!head1 || !head2 || !head_result)
 		return 1;
 
-	polynom *curr_res = NULL, *curr_help = NULL, *curr_help_another = NULL,
-			*curr1 = head1, *curr2 = head2, *curr2_to_degree_i = NULL;
+	polynom *curr_res = NULL, *curr_help = NULL, *curr_help_another = NULL;
+	polynom *curr1 = head1, *curr2 = head2, *curr2_to_degree_i = NULL;
 
 	polynom *new_node = malloc(sizeof(polynom));
 	if (!new_node)
 		return 1;
 	new_node->coef = malloc(sizeof(float));
-
 	if (!new_node->coef) {
 		free(new_node);
 		return 1;
 	}
-
 	*(float *)new_node->coef = *(float *)curr1->coef;
 	new_node->next = NULL;
-	new_node->type = &typeinfo_float;
+	new_node->type = (Typeinfo *)get_typeinfo_float();
 	curr_res = new_node;
 
 	new_node = malloc(sizeof(polynom));
 	if (!new_node)
 		return 1;
 	new_node->coef = malloc(sizeof(float));
-
 	if (!new_node->coef) {
 		free(new_node);
 		return 1;
 	}
-
 	*(float *)new_node->coef = 1;
 	new_node->next = NULL;
-	new_node->type = &typeinfo_float;
+	new_node->type = (Typeinfo *)get_typeinfo_float();
 	curr2_to_degree_i = new_node;
 
 	curr1 = curr1->next;

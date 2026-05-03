@@ -1,6 +1,8 @@
+// polynomial.h
 #pragma once
 #include <stdio.h>
 #include <stdlib.h>
+
 #define MAXLENCOEF 20
 #define POLY_INT 1
 #define POLY_FLOAT 2
@@ -28,5 +30,5 @@ struct polynomial {
 	Typeinfo *type;
 };
 
-extern Typeinfo typeinfo_int;
-extern Typeinfo typeinfo_float;
+const Typeinfo *get_typeinfo_int(void);
+const Typeinfo *get_typeinfo_float(void);

@@ -71,7 +71,7 @@ polynom *create_polynom_int(int *coefs, int degree)
 
 		*(int *)new_node->coef = coefs[i];
 		new_node->next = NULL;
-		new_node->type = &typeinfo_int;
+		new_node->type = (Typeinfo *)get_typeinfo_int();
 
 		if (head == NULL) {
 			head = new_node;
@@ -167,8 +167,8 @@ void test_len_poly_int()
 	int_array_to_str(coefs1, 0, poly_str, sizeof(poly_str));
 	char input_desc[SIZEBUFFERPOLYNOM];
 	snprintf(input_desc, sizeof(input_desc), "полином %s", poly_str);
-	print_test_result_int("len_poly(полином степени 0)", result == 1,
-						  input_desc, expected, actual);
+	print_test_result_int("len_poly", result == 1, input_desc, expected,
+						  actual);
 	free_poly(p1);
 
 	int coefs2[] = {1, 2, 3, 4};

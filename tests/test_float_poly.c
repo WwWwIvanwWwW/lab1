@@ -73,7 +73,7 @@ polynom *create_polynom_float(float *coefs, int degree)
 
 		*(float *)new_node->coef = coefs[i];
 		new_node->next = NULL;
-		new_node->type = &typeinfo_float;
+		new_node->type = (Typeinfo *)get_typeinfo_float();
 
 		if (head == NULL) {
 			head = new_node;
