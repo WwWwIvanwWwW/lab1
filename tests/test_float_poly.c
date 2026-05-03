@@ -1,4 +1,4 @@
-#include "../include/polynomial.h"
+#include "polynomial.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

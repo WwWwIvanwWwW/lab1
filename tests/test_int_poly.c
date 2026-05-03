@@ -1,4 +1,4 @@
-#include "../include/polynomial.h"
+#include "polynomial.h"
 #include <stdio.h>
 #include <string.h>
 #pragma region colors

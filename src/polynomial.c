@@ -1,4 +1,4 @@
-#include "../include/polynomial.h"
+#include "polynomial.h"
 int len_poly(void *head)
 {
 	if (!head) {

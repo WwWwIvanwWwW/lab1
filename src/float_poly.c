@@ -1,5 +1,4 @@
-// float_poly.c
-#include "../include/polynomial.h"
+#include "polynomial.h"
 
 int multiplication_float(polynom *head, void *multiplier, polynom **head_res);
 int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result);
@@ -97,7 +96,6 @@ int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result)
 			new_node->type = (Typeinfo *)get_typeinfo_float();
 			*head_result = new_node;
 		} else {
-			puts("Ошибка выделения памяти для нового коэффициента.");
 			if (new_node)
 				free(new_node);
 			return 1;
@@ -120,7 +118,6 @@ int fold_polynoms_float(polynom *head1, polynom *head2, polynom **head_result)
 			new_node->type = (Typeinfo *)get_typeinfo_float();
 			*head_result = new_node;
 		} else {
-			puts("Ошибка выделения памяти для нового коэффициента.");
 			if (new_node)
 				free(new_node);
 			return 1;

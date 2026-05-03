@@ -1,4 +1,4 @@
-#include "../include/polynomial.h"
+#include "polynomial.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -62,8 +62,13 @@ int main()
 			puts("Введите второй многочлен.");
 			scan_poly(&head2, num_type);
 
-			head1->type->fold_polynoms(head1, head2, &head_result);
-			print_poly(head_result, num_type);
+			error = head1->type->fold_polynoms(head1, head2, &head_result);
+			if (!error) {
+				print_poly(head_result, num_type);
+			}
+			if (error) {
+				puts("Ошибка выделения памяти для нового коэффициента.");
+			}
 			free_poly(head_result);
 			free_poly(head2);
 			continue;
