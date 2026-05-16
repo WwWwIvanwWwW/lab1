@@ -2,15 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MAXLENCOEF 20
 #define POLY_INT 1
 #define POLY_FLOAT 2
 
-typedef struct polynomial polynom;
 typedef struct Typeinfo Typeinfo;
-
-int len_poly(void *head);
-int free_poly(polynom *head);
+typedef struct polynomial polynom;
 
 struct Typeinfo {
 	int (*len_poly)(void *head);
@@ -24,10 +20,18 @@ struct Typeinfo {
 };
 
 struct polynomial {
-	void *coef;
-	polynom *next;
+	void **coeffs;
 	Typeinfo *type;
+	size_t size;
+	size_t capacity;
 };
+
+int len_poly(void *head);
+int free_poly(polynom *head);
+
+polynom *create_polynomial(Typeinfo *type);
+int polynomial_append(polynom *p, void *coeff);
+void *polynomial_get(polynom *p, size_t index);
 
 const Typeinfo *get_typeinfo_int(void);
 const Typeinfo *get_typeinfo_float(void);

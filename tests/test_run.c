@@ -15,17 +15,17 @@ int tests_passed = 0;
 int tests_failed = 0;
 int total_tests = 0;
 
-void run_int_tests(void);
-void run_float_tests(void);
+int run_int_tests(void);
+int run_float_tests(void);
 
 int main(void)
 {
 	printf(CYAN "========================================\n");
-	printf("  	     ЗАПУСК ТЕСТОВ\n");
+	printf("              ЗАПУСК ТЕСТОВ\n");
 	printf("========================================\n" RESET);
 
-	run_int_tests();
-	run_float_tests();
+	int int_failed = run_int_tests();
+	int float_failed = run_float_tests();
 
 	int success = total_tests > 0 ? tests_passed * 100 / total_tests : 0;
 
@@ -34,7 +34,7 @@ int main(void)
 	printf(CYAN " Всего тестов: %d\n" RESET, total_tests);
 	printf(GREEN "Успешно пройдено: %d\n" RESET, tests_passed);
 
-	if (success == 100) {
+	if (int_failed == 0 && float_failed == 0) {
 		printf(GREEN "Провалено: %d\n" RESET, tests_failed);
 		printf(GREEN "Успешность: %d%%\n" RESET, success);
 	} else {
