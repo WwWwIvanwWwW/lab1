@@ -22,8 +22,7 @@ struct Typeinfo {
 struct polynomial {
 	void **coeffs;
 	Typeinfo *type;
-	size_t size;
-	size_t capacity;
+	size_t len;
 };
 
 int len_poly(void *head);
