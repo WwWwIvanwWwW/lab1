@@ -7,7 +7,9 @@ TEST_TARGET = test_run
 OBJS = obj/main.o \
        obj/polynomial.o \
        obj/int_poly.o \
-       obj/float_poly.o
+       obj/float_poly.o \
+	   obj/scan_int.o \
+	   obj/scan_float.o
 
 TEST_OBJS = obj/test_run.o \
             obj/test_int_poly.o \
@@ -35,6 +37,12 @@ obj/int_poly.o: src/int_poly.c include/polynomial.h | obj
 	gcc $(CFLAGS) -c $< -o $@
 
 obj/float_poly.o: src/float_poly.c include/polynomial.h | obj
+	gcc $(CFLAGS) -c $< -o $@
+
+obj/scan_float.o: src/scan_float.c | obj
+	gcc $(CFLAGS) -c $< -o $@
+
+obj/scan_int.o: src/scan_int.c | obj
 	gcc $(CFLAGS) -c $< -o $@
 
 obj/test_run.o: tests/test_run.c | obj

@@ -1,4 +1,5 @@
 #include "polynomial.h"
+#include "scan.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -207,48 +208,33 @@ int main()
 
 int choose_number_type()
 {
-	int ch = -1, result;
+	int ch = -1;
 	puts("С каким типом чисел работать?");
 
 	while (1) {
 		puts("1. Целые числа");
 		puts("2. Вещественные числа");
-		result = scanf("%d", &ch);
-		if (result == EOF)
-			exit(0);
-		if (result) {
-			if (ch > 2 || ch < 1) {
-				puts("Выберите 1 или 2.");
-			} else
-				return ch;
-		} else
+		ch = scan_int();
+
+		if (ch > 2 || ch < 1) {
 			puts("Выберите 1 или 2.");
-		while (getchar() != '\n')
-			;
+		} else
+			return ch;
 	}
 }
 
 int scan_poly(polynom **head, int num_type)
 {
-	int result;
-	int poly_degree = -1;
+	int poly_degree = -1, result;
 	while (1) {
 		printf("Введите степень многочлена: ");
-		result = scanf("%d", &poly_degree);
-		if (result == EOF)
-			exit(0);
-		if (result) {
-			if (poly_degree < 0) {
-				puts("Степень многочлена не может быть отрицательна.");
-				continue;
-			} else {
-				break;
-			}
-		} else {
-			while (getchar() != '\n')
-				;
-			puts("Введите целое неотрицательное число.");
+		poly_degree = scan_int();
+
+		if (poly_degree < 0) {
+			puts("Степень многочлена не может быть отрицательна.");
 			continue;
+		} else {
+			break;
 		}
 	}
 
